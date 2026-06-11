@@ -4,9 +4,20 @@
 
 ## 环境要求
 
-- Windows 11
-- .NET 8 SDK
-- Visual Studio 2022，安装 `.NET 桌面开发` 工作负载
+- 普通使用：Windows 11，直接下载 Release 里的 `BiliBiliPipTool-win-x64.zip`，解压后运行 `.exe`。
+- 自己编译：需要 .NET 8 SDK。
+- 使用 Visual Studio 开发：需要 Visual Studio 2022，并安装 `.NET 桌面开发` 工作负载。
+
+## 直接下载使用
+
+如果你只是想使用软件，不需要安装 .NET SDK，也不需要安装 Visual Studio。
+
+1. 打开项目的 GitHub Releases 页面。
+2. 下载最新版本里的 `BiliBiliPipTool-win-x64.zip`。
+3. 解压压缩包。
+4. 双击运行里面的 `BiliBiliPipTool.exe`。
+
+如果 Windows Defender 或浏览器提示“未知发布者”，这是因为当前程序还没有购买代码签名证书。你确认来源是本仓库 Release 后，可以选择允许运行。
 
 ## 检查环境是否准备好
 
@@ -26,7 +37,7 @@ winver
 [System.Environment]::OSVersion.Version
 ```
 
-### 2. 检查 .NET 8 SDK
+### 2. 检查 .NET 8 SDK（仅自己编译时需要）
 
 ```powershell
 dotnet --info
@@ -53,7 +64,7 @@ dotnet --list-sdks
 8.0.101 [C:\Program Files\dotnet\sdk]
 ```
 
-### 3. 检查 Visual Studio 2022
+### 3. 检查 Visual Studio 2022（仅用 Visual Studio 开发时需要）
 
 打开 `Visual Studio Installer`，确认已经安装 `Visual Studio 2022`，并且勾选了：
 
@@ -61,7 +72,7 @@ dotnet --list-sdks
 
 如果没有安装这个工作负载，打开 `Visual Studio Installer`，点击 `修改`，勾选 `.NET 桌面开发` 后安装。
 
-### 4. 检查 WPF 项目能否还原依赖
+### 4. 检查 WPF 项目能否还原依赖（仅自己编译时需要）
 
 在项目根目录执行：
 
@@ -72,7 +83,7 @@ dotnet restore
 
 如果最后显示还原成功，说明 NuGet 依赖可以正常下载。
 
-### 5. 检查能否编译
+### 5. 检查能否编译（仅自己编译时需要）
 
 继续执行：
 
