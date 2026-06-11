@@ -8,6 +8,88 @@
 - .NET 8 SDK
 - Visual Studio 2022，安装 `.NET 桌面开发` 工作负载
 
+## 检查环境是否准备好
+
+请在 Windows 11 的 PowerShell 中执行下面的检查。
+
+### 1. 检查 Windows 版本
+
+```powershell
+winver
+```
+
+确认弹出的窗口显示为 `Windows 11`。如果是 Windows 10，也可能能运行，但本项目主要按 Windows 11 测试和设计。
+
+也可以用命令查看系统版本：
+
+```powershell
+[System.Environment]::OSVersion.Version
+```
+
+### 2. 检查 .NET 8 SDK
+
+```powershell
+dotnet --info
+```
+
+确认输出里能看到类似下面的信息：
+
+```text
+.NET SDK:
+ Version:   8.x.x
+```
+
+如果提示 `dotnet 不是内部或外部命令`，说明还没有安装 .NET SDK，或安装后没有重新打开 PowerShell。
+
+也可以只查看已安装的 SDK 列表：
+
+```powershell
+dotnet --list-sdks
+```
+
+确认列表里至少有一行以 `8.` 开头，例如：
+
+```text
+8.0.101 [C:\Program Files\dotnet\sdk]
+```
+
+### 3. 检查 Visual Studio 2022
+
+打开 `Visual Studio Installer`，确认已经安装 `Visual Studio 2022`，并且勾选了：
+
+- `.NET 桌面开发`
+
+如果没有安装这个工作负载，打开 `Visual Studio Installer`，点击 `修改`，勾选 `.NET 桌面开发` 后安装。
+
+### 4. 检查 WPF 项目能否还原依赖
+
+在项目根目录执行：
+
+```powershell
+cd BiliBiliPipTool\BiliBiliPipTool
+dotnet restore
+```
+
+如果最后显示还原成功，说明 NuGet 依赖可以正常下载。
+
+### 5. 检查能否编译
+
+继续执行：
+
+```powershell
+dotnet build
+```
+
+如果看到类似下面的输出，说明环境已经准备好：
+
+```text
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+```
+
+如果公司网络拦截 NuGet 下载，可能需要先配置公司代理或让 Visual Studio 使用公司允许的 NuGet 源。
+
 ## 编译运行
 
 ```powershell
