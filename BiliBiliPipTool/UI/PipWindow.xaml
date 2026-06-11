@@ -1,0 +1,11 @@
+<Window x:Class="BiliBiliPipTool.UI.PipWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+        MouseWheel="Window_MouseWheel" MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid>
+        <Border x:Name="BackgroundBorder" Background="#01000000" />
+    </Grid>
+</Window>
